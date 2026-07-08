@@ -1,0 +1,257 @@
+.app {
+  width: min(1180px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 40px 0;
+}
+
+.page-header {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+
+.page-header h1,
+.page-header p {
+  margin: 0;
+}
+
+.page-header h1 {
+  margin-top: 8px;
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  line-height: 1;
+}
+
+.page-header > p {
+  max-width: 430px;
+  color: #5f6c7a;
+  line-height: 1.7;
+}
+
+.eyebrow {
+  color: #0e7c86;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.course-form,
+.course-list {
+  background: #ffffff;
+  border: 1px solid #dde3ea;
+  border-radius: 8px;
+  box-shadow: 0 20px 60px rgba(31, 41, 55, 0.08);
+}
+
+.course-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  padding: 22px;
+}
+
+.course-form h2,
+.section-title h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.course-form h2,
+.field-wide,
+.course-form button {
+  grid-column: 1 / -1;
+}
+
+.field {
+  display: grid;
+  gap: 7px;
+}
+
+.field span {
+  color: #4d5967;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.field input {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid #c8d1dc;
+  border-radius: 6px;
+  padding: 10px 12px;
+  color: #17202a;
+  background: #fbfcfd;
+}
+
+.field input:focus {
+  border-color: #0e7c86;
+  outline: 3px solid rgba(14, 124, 134, 0.16);
+}
+
+.course-form button {
+  min-height: 48px;
+  border: 0;
+  border-radius: 6px;
+  color: #ffffff;
+  background: #0e7c86;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.course-form button:hover {
+  background: #09666e;
+}
+
+.course-list {
+  overflow: hidden;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 24px;
+  border-bottom: 1px solid #e7ebf0;
+}
+
+.section-title span {
+  border-radius: 999px;
+  padding: 6px 10px;
+  color: #31404f;
+  background: #edf3f7;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 1060px;
+}
+
+th,
+td {
+  padding: 18px 20px;
+  border-bottom: 1px solid #edf0f3;
+  text-align: left;
+  vertical-align: middle;
+}
+
+th {
+  color: #657382;
+  background: #fbfcfd;
+  font-size: 0.82rem;
+}
+
+td strong,
+td span {
+  display: block;
+}
+
+td span {
+  margin-top: 4px;
+  color: #778390;
+  font-size: 0.84rem;
+}
+
+.status {
+  display: inline-flex;
+  width: 64px;
+  justify-content: center;
+  border-radius: 999px;
+  padding: 7px 10px;
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.status.safe,
+.status.pass {
+  color: #116149;
+  background: #dff7ed;
+}
+
+.status.warning {
+  color: #7b4e00;
+  background: #fff0c2;
+}
+
+.status.danger,
+.status.fail {
+  color: #9c2323;
+  background: #ffe0df;
+}
+
+.form-warning {
+  margin: 0;
+  border-radius: 6px;
+  padding: 10px 12px;
+  color: #7b4e00;
+  background: #fff0c2;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+td .inline-warning {
+  color: #9c2323;
+  font-weight: 700;
+}
+
+.delete-button {
+  min-height: 36px;
+  border: 1px solid #f0b8b8;
+  border-radius: 6px;
+  padding: 8px 12px;
+  color: #9c2323;
+  background: #fff7f7;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.delete-button:hover {
+  background: #ffe0df;
+}
+
+.empty {
+  margin: 0;
+  padding: 28px 24px;
+  color: #657382;
+}
+
+@media (max-width: 900px) {
+  .page-header,
+  .layout {
+    display: block;
+  }
+
+  .page-header > p {
+    margin-top: 16px;
+  }
+
+  .course-list {
+    margin-top: 24px;
+  }
+}
+
+@media (max-width: 560px) {
+  .app {
+    width: min(100% - 20px, 1180px);
+    padding: 24px 0;
+  }
+
+  .course-form {
+    grid-template-columns: 1fr;
+  }
+}
