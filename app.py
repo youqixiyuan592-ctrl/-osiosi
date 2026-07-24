@@ -3,14 +3,12 @@ import sqlite3
 from pathlib import Path
 
 from flask import Flask, render_template
+#flaskは簡単にwebappを作れるやつで、render_templateはテンプレートを使うやつ,flaskからFlaskとrender_templateをインポートする
+app = Flask(__name__)
+#Flaskは簡単にwebappを作れるやつで、Flask(__name__)はFlaskのインスタンス(実物)を作るやつで、__name__はこのファイルの名前を入れるやつ
 
-BASE_DIR = Path(__file__).resolve().parent
-app = Flask(__name__, template_folder=str(BASE_DIR / "templates"))
-
-DB_PATH = BASE_DIR / "news.db"
-LEGACY_DB_PATH = BASE_DIR / "新しいフォルダー" / "news.db"
-if not DB_PATH.exists() and LEGACY_DB_PATH.exists():
-    DB_PATH = LEGACY_DB_PATH
+DB_PATH = Path(__file__).with_name("news.db")
+#場所を指定　
 
 
 def init_db():
@@ -32,18 +30,27 @@ def init_db():
 
 init_db()
 
-
 @app.route("/")
+
+#/は一番最初に実行されるやつで、@はデコレーター（こういう役割ですよって名札を付けるみたいな）で、Flaskの機能を使うためのやつ
 def index():
     with sqlite3.connect(DB_PATH) as conn:
+        #withは処理が終わると自動で接続を閉じる
         conn.row_factory = sqlite3.Row
+        #おまじないで、行を辞書のように扱えるようにするやつ
+
         articles = conn.execute("""
             SELECT *
             FROM articles
             ORDER BY saved_at DESC
         """).fetchall()
+        #selectは選ぶやつで、*は全部、fromはどこから、order byは並べ替えで、descは降順で、fetchallは全部持ってくるやつ
+
     return render_template("index.html", articles=articles)
+#render（画面を作る）_templateはテンプレートを使うやつで、returnは呼び出し元に返す
 
 
 if __name__ == "__main__":
+    #このファイルが直接実行されたときだけ実行されるやつで、importされたときは実行されない
     app.run(host="0.0.0.0", port=int(os.getenv("PORT", 5000)), debug=False)
+    #公開時は debug を off にし、環境変数 PORT を使う
