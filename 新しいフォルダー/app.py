@@ -3,13 +3,15 @@ import sqlite3
 from pathlib import Path
 
 from flask import Flask, render_template
+from jinja2 import FileSystemLoader
 
 BASE_DIR = Path(__file__).resolve().parent
-TEMPLATE_DIR = BASE_DIR / "templates"
-DB_PATH = BASE_DIR / "news.db"
+TEMPLATE_DIR = (BASE_DIR / "templates").resolve()
+DB_PATH = (BASE_DIR / "news.db").resolve()
 
 # Flask では実行場所に依存しないよう、テンプレートの絶対パスを明示する
-app = Flask(__name__, template_folder=str(TEMPLATE_DIR))
+app = Flask(__name__, template_folder=str(TEMPLATE_DIR), root_path=str(BASE_DIR))
+app.jinja_env.loader = FileSystemLoader(str(TEMPLATE_DIR))
 
 
 def init_db():
