@@ -54,6 +54,4 @@ def index():
 
 
 if __name__ == "__main__":
-    #このファイルが直接実行されたときだけ実行されるやつで、importされたときは実行されない
     app.run(host="0.0.0.0", port=int(os.getenv("PORT", 5000)), debug=False)
-    #公開時は debug を off にし、環境変数 PORT を使う
