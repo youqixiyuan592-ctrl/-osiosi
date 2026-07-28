@@ -3,12 +3,13 @@ import sqlite3
 from pathlib import Path
 
 from flask import Flask, render_template
-#flaskは簡単にwebappを作れるやつで、render_templateはテンプレートを使うやつ,flaskからFlaskとrender_templateをインポートする
-app = Flask(__name__)
-#Flaskは簡単にwebappを作れるやつで、Flask(__name__)はFlaskのインスタンス(実物)を作るやつで、__name__はこのファイルの名前を入れるやつ
 
-DB_PATH = Path(__file__).with_name("news.db")
-#場所を指定　
+BASE_DIR = Path(__file__).resolve().parent
+TEMPLATE_DIR = BASE_DIR / "templates"
+DB_PATH = BASE_DIR / "news.db"
+
+# Flask では実行場所に依存しないよう、テンプレートの絶対パスを明示する
+app = Flask(__name__, template_folder=str(TEMPLATE_DIR))
 
 
 def init_db():

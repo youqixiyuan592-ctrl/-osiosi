@@ -1,3 +1,7 @@
 __pycache__/
 *.pyc
 新しいフォルダー/
+news.db
+.venv/
+__pycache__/
+*.pyc
